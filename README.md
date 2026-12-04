@@ -7,6 +7,8 @@
 > which is no longer maintained.
 >
 > `@v1` points to the last upstream release (v1.13.0). Releases from this fork start at `@v2`.
+>
+> `@v3` has the same inputs as `@v2`; it moves the action to ES modules and `@actions/core` 3. `@v2` keeps working.
 
 [GitHub Action](https://github.com/features/actions) for configuring Developer Command Prompt for Microsoft Visual C++.
 
@@ -23,7 +25,7 @@ jobs:
   test:
     steps:
       - uses: actions/checkout@v4
-      - uses: KDABLabs/msvc-dev-cmd-action@v2
+      - uses: KDABLabs/msvc-dev-cmd-action@v3
       - name: Build something requiring CL.EXE
         run: |
           cmake -G "NMake Makefiles" .
@@ -48,7 +50,7 @@ jobs:
           - amd64_arm64
     steps:
       - uses: actions/checkout@v4
-      - uses: KDABLabs/msvc-dev-cmd-action@v2
+      - uses: KDABLabs/msvc-dev-cmd-action@v3
         with:
           arch: ${{ matrix.arch }}
       - name: Build something requiring CL.EXE
@@ -107,21 +109,21 @@ jobs:
     steps:
       # ...
       - name: Configure build for amd64
-        uses: KDABLabs/msvc-dev-cmd-action@v2
+        uses: KDABLabs/msvc-dev-cmd-action@v3
         with:
           arch: amd64
 
       - run: build # (for amd64)
 
       - name: Configure build for x86
-        uses: KDABLabs/msvc-dev-cmd-action@v2
+        uses: KDABLabs/msvc-dev-cmd-action@v3
         with:
           arch: amd64_x86
 
       - run: build # (for x86)
 
       - name: Configure build for ARM64
-        uses: KDABLabs/msvc-dev-cmd-action@v2
+        uses: KDABLabs/msvc-dev-cmd-action@v3
         with:
           arch: amd64_arm64
 
