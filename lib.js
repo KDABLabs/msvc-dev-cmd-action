@@ -1,8 +1,8 @@
-const core = require('@actions/core')
-const child_process = require('child_process')
-const fs = require('fs')
-const path = require('path')
-const process = require('process')
+import * as core from '@actions/core'
+import child_process from 'child_process'
+import fs from 'fs'
+import path from 'path'
+import process from 'process'
 
 const PROGRAM_FILES_X86 = process.env['ProgramFiles(x86)']
 const PROGRAM_FILES = [process.env['ProgramFiles(x86)'], process.env['ProgramFiles']]
@@ -19,7 +19,7 @@ const VsYearVersion = {
     '2013': '12.0',
 }
 
-function vsversion_to_versionnumber(vsversion) {
+export function vsversion_to_versionnumber(vsversion) {
     if (Object.values(VsYearVersion).includes(vsversion)) {
         return vsversion
     } else {
@@ -29,9 +29,8 @@ function vsversion_to_versionnumber(vsversion) {
     }
     return vsversion
 }
-exports.vsversion_to_versionnumber = vsversion_to_versionnumber
 
-function vsversion_to_year(vsversion) {
+export function vsversion_to_year(vsversion) {
     if (Object.keys(VsYearVersion).includes(vsversion)) {
         return vsversion
     } else {
@@ -43,11 +42,10 @@ function vsversion_to_year(vsversion) {
     }
     return vsversion
 }
-exports.vsversion_to_year = vsversion_to_year
 
 const VSWHERE_PATH = `${PROGRAM_FILES_X86}\\Microsoft Visual Studio\\Installer`
 
-function findWithVswhere(pattern, version_pattern) {
+export function findWithVswhere(pattern, version_pattern) {
     try {
         let installationPath = child_process.execSync(`vswhere -products * ${version_pattern} -prerelease -property installationPath`).toString().trim()
         return installationPath + '\\' + pattern
@@ -56,9 +54,8 @@ function findWithVswhere(pattern, version_pattern) {
     }
     return null
 }
-exports.findWithVswhere = findWithVswhere
 
-function findVcvarsall(vsversion) {
+export function findVcvarsall(vsversion) {
     const vsversion_number = vsversion_to_versionnumber(vsversion)
     let version_pattern
     if (vsversion_number) {
@@ -103,7 +100,6 @@ function findVcvarsall(vsversion) {
 
     throw new Error('Microsoft Visual Studio not found')
 }
-exports.findVcvarsall = findVcvarsall
 
 function isPathVariable(name) {
     const pathLikeVariables = ['PATH', 'INCLUDE', 'LIB', 'LIBPATH']
@@ -121,7 +117,7 @@ function filterPathValue(path) {
 }
 
 /** See https://github.com/KDABLabs/msvc-dev-cmd-action#inputs */
-function setupMSVCDevCmd(arch, sdk, toolset, uwp, spectre, vsversion) {
+export function setupMSVCDevCmd(arch, sdk, toolset, uwp, spectre, vsversion) {
     if (process.platform != 'win32') {
         core.info('This is not a Windows virtual environment, bye!')
         return
@@ -222,4 +218,3 @@ function setupMSVCDevCmd(arch, sdk, toolset, uwp, spectre, vsversion) {
 
     core.info(`Configured Developer Command Prompt`)
 }
-exports.setupMSVCDevCmd = setupMSVCDevCmd
