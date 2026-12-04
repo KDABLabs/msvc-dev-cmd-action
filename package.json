@@ -27,7 +27,7 @@
   },
   "homepage": "https://github.com/KDABLabs/msvc-dev-cmd-action#readme",
   "dependencies": {
-    "@actions/core": "^1.11.1"
+    "@actions/core": "^3.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
